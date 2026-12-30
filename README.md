@@ -6,7 +6,10 @@ ActaSig assembles task evidence into reproducible review packs and checks whethe
 [![Guide](https://img.shields.io/badge/guide-read-155e75?style=for-the-badge)](https://tekmora.github.io/actasig/)
 [![EUPL 1.2](https://img.shields.io/badge/license-EUPL%201.2-485475?style=for-the-badge)](LICENSE)
 
-![ActaSig](docs/assets/readme.png)
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/assets/readme-phone.png">
+  <img src="docs/assets/readme.png" width="100%" alt="actasig — task evidence and signed reviews. A gilt review seal beside a stack of bound records.">
+</picture>
 
 **[Run the local checks](GUIDE.md)** · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md)
 
