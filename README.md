@@ -35,4 +35,4 @@ ActaSig (AK-tah-sig) combines acta, recorded proceedings, with signature.
 
 [European Union Public Licence 1.2](LICENSE)
 
-Artwork comes from the [Plurano design system](https://github.com/plurano/design-system). Project names and logos are outside the code license.
+Artwork comes from [Lineamentum](https://github.com/plurano/lineamentum), the Plurano design system. Project names and logos are outside the code license.
