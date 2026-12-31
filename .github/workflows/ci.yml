@@ -24,3 +24,5 @@ jobs:
           go-version: '1.27.5'
           cache: false
       - run: make verify-all
+  licence:
+    uses: plurano/horistes/.github/workflows/licence.yml@53754b7211b9c27423351cb0e09375671fd7383a
