@@ -19,10 +19,12 @@ func TestPostReviewRevocationRegistryInvalidatesWithoutMutatingReceipt(t *testin
 		"2026-07-16T13:30:00Z", nil)
 	receiptPath := filepath.Join(impactConfig.TaskManifestStoreRoot,
 		filepath.FromSlash(loadManifestAdmission(t, impactConfig.TaskManifestPath).ReceiptObjectPath))
-	receiptBefore, err := os.ReadFile(receiptPath)
+	packPath, err := immutableObjectPath(impactConfig.OutputStoreRoot, "evidence-packs", pack.PackPayloadSHA256, ".json")
 	if err != nil {
 		t.Fatal(err)
 	}
+	receiptBefore := mustReadFile(t, receiptPath)
+	packBefore := mustReadFile(t, packPath)
 	prepared, registered, revocationPolicy, signaturePath := registerFixtureRevocation(t, fixture,
 		impactConfig, "erroneous_review", "2026-07-16T12:30:00Z", "2026-07-16T13:00:00Z")
 	impactConfig.ExternalRevocationAllowedSignersPath = revocationPolicy
@@ -57,13 +59,18 @@ func TestPostReviewRevocationRegistryInvalidatesWithoutMutatingReceipt(t *testin
 		result.Manifest.RevocationTrustPolicySHA256 != digestFile(t, revocationPolicy) {
 		t.Fatal("registry authority was confused with caller-declared change authority")
 	}
-	receiptAfter, err := os.ReadFile(receiptPath)
-	if err != nil || !bytes.Equal(receiptBefore, receiptAfter) {
-		t.Fatalf("post-review revocation mutated the original signed receipt: %v", err)
+	if !bytes.Equal(receiptBefore, mustReadFile(t, receiptPath)) {
+		t.Fatal("post-review revocation mutated the original signed receipt")
 	}
-	packPath, _ := immutableObjectPath(impactConfig.OutputStoreRoot, "evidence-packs", pack.PackPayloadSHA256, ".json")
-	if info, err := os.Stat(packPath); err != nil || info.Mode().Perm() != 0o444 {
-		t.Fatalf("post-review revocation deleted or mutated historical pack: %v", err)
+	if !bytes.Equal(packBefore, mustReadFile(t, packPath)) {
+		t.Fatal("post-review revocation mutated the historical pack bytes")
+	}
+	info, err := os.Stat(packPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := info.Mode().Perm(); got != 0o444 {
+		t.Fatalf("historical pack permissions = %o, want 0444", got)
 	}
 }
 
